@@ -1,20 +1,12 @@
 import React, {useEffect, useRef, useState} from 'react'
 import {createRoot} from 'react-dom/client'
 import {MotionConfig, motion} from 'framer-motion'
-import {BriefcaseBusiness, Check, ChevronDown, ExternalLink, Film, GraduationCap, Images, Mail, MapPin, Menu, PenTool, Phone, Play, Printer, Send, Type, Video, X} from 'lucide-react'
+import {BriefcaseBusiness, Check, ChevronDown, ChevronLeft, ChevronRight, ExternalLink, GraduationCap, Mail, MapPin, Menu, Phone, Play, Printer, Send, X} from 'lucide-react'
 import {aiSkills, aiTools, clients, education, email, jobs, location, phones, projects, software, summary} from './content'
 import './style.css'
 
 const nav = [['Home','home'], ['About','about'], ['Skills','skills'], ['Projects','projects'], ['Education','education'], ['Experience','experience'], ['Contact','contact']]
 const asset = (name) => globalThis.portfolioPreviewAssets?.[name] ?? import.meta.env.BASE_URL + name
-
-const projectIcons = {
-  Slideshow: Images,
-  'Logo Design': PenTool,
-  'Title Animation': Type,
-  'Video Editing': Film,
-  'Showreel (All in One)': Video,
-}
 
 function Heading({children, icon: Icon}) {
   return <h2>{Icon && <Icon size={20} aria-hidden="true"/>}{children}</h2>
@@ -26,6 +18,53 @@ function Contacts() {
     <div><Mail/><a href={'mailto:'+email}>{email}</a></div>
     <div><Phone/><span>{phones.map(([label, value]) => <a key={value} href={'tel:'+value}>{label}</a>)}</span></div>
   </address>
+}
+
+function FeaturedProjects() {
+  const trackRef = useRef(null)
+  const [edges, setEdges] = useState({start:true, end:false})
+
+  function syncEdges() {
+    const track = trackRef.current
+    const start = track.scrollLeft < 2
+    const end = track.scrollWidth - track.clientWidth - track.scrollLeft < 2
+    setEdges(previous => previous.start === start && previous.end === end ? previous : {start, end})
+  }
+
+  useEffect(() => {
+    const observer = new ResizeObserver(syncEdges)
+    observer.observe(trackRef.current)
+    return () => observer.disconnect()
+  }, [])
+
+  function slide(direction) {
+    if (direction < 0 ? edges.start : edges.end) return
+    const track = trackRef.current
+    const [first, second] = track.children
+    const step = second.offsetLeft - first.offsetLeft
+    track.scrollBy({left: direction * step})
+  }
+
+  return <section id="projects" className="panel" aria-labelledby="projects-title">
+    <div className="project-heading">
+      <h2 id="projects-title">Featured Projects</h2>
+      <div className="project-controls" role="group" aria-label="Project carousel controls">
+        <button type="button" aria-label="Previous projects" aria-controls="project-track" aria-disabled={edges.start} onClick={() => slide(-1)}><ChevronLeft aria-hidden="true" size={20}/></button>
+        <button type="button" aria-label="Next projects" aria-controls="project-track" aria-disabled={edges.end} onClick={() => slide(1)}><ChevronRight aria-hidden="true" size={20}/></button>
+      </div>
+    </div>
+    <ul id="project-track" className="project-track" ref={trackRef} onScroll={syncEdges} aria-label="Project folders">
+      {projects.map(({name, file, url}) => <li className="project" key={url}>
+        <a href={url} target="_blank" rel="noopener noreferrer" aria-label={name + ' on Google Drive (opens in a new tab)'}>
+          <img className="project-cover" src={asset(file+'.webp')} width="768" height="512" loading="lazy" alt=""/>
+          <div className="project-info">
+            <h3>{name}</h3>
+            <span>Google Drive <ExternalLink size={13} aria-hidden="true"/></span>
+          </div>
+        </a>
+      </li>)}
+    </ul>
+  </section>
 }
 
 function App() {
@@ -109,25 +148,7 @@ function App() {
         </div>
       </section>
 
-      <section id="projects" className="panel">
-        <Heading>Featured Projects</Heading>
-        <div className="project-grid">
-          {projects.map(({name, file, url}) => {
-            const Icon = projectIcons[name]
-            return <motion.article className="project" key={name} initial={{opacity:0}} animate={{opacity:1}} transition={{duration:.22}}>
-              <a href={url} target="_blank" rel="noopener noreferrer" aria-label={name + ' on Google Drive (opens in a new tab)'}>
-                {file
-                  ? <img className="project-cover" src={asset(file+'.webp')} width="768" height="512" loading="lazy" alt=""/>
-                  : <div className="project-cover project-icon" aria-hidden="true"><Icon size={34}/></div>}
-                <div className="project-info">
-                  <h3>{name}</h3>
-                  <span>Google Drive <ExternalLink size={13} aria-hidden="true"/></span>
-                </div>
-              </a>
-            </motion.article>
-          })}
-        </div>
-      </section>
+      <FeaturedProjects/>
 
       <section id="education" className="panel">
         <Heading icon={GraduationCap}>Education & Training</Heading>
