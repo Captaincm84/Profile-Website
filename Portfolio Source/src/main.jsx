@@ -1,12 +1,20 @@
 import React, {useEffect, useRef, useState} from 'react'
 import {createRoot} from 'react-dom/client'
 import {MotionConfig, motion} from 'framer-motion'
-import {BriefcaseBusiness, Check, ChevronDown, GraduationCap, Mail, MapPin, Menu, Phone, Play, Printer, Send, X} from 'lucide-react'
-import {aiSkills, aiTools, clients, education, email, jobs, location, phones, projects, software} from './content'
+import {BriefcaseBusiness, Check, ChevronDown, ExternalLink, Film, GraduationCap, Images, Mail, MapPin, Menu, PenTool, Phone, Play, Printer, Send, Type, Video, X} from 'lucide-react'
+import {aiSkills, aiTools, clients, education, email, jobs, location, phones, projects, software, summary} from './content'
 import './style.css'
 
 const nav = [['Home','home'], ['About','about'], ['Skills','skills'], ['Projects','projects'], ['Education','education'], ['Experience','experience'], ['Contact','contact']]
 const asset = (name) => globalThis.portfolioPreviewAssets?.[name] ?? import.meta.env.BASE_URL + name
+
+const projectIcons = {
+  Slideshow: Images,
+  'Logo Design': PenTool,
+  'Title Animation': Type,
+  'Video Editing': Film,
+  'Showreel (All in One)': Video,
+}
 
 function Heading({children, icon: Icon}) {
   return <h2>{Icon && <Icon size={20} aria-hidden="true"/>}{children}</h2>
@@ -102,12 +110,22 @@ function App() {
       </section>
 
       <section id="projects" className="panel">
-        <div className="project-heading"><Heading>Featured Projects</Heading><span>Concept gallery</span></div>
-        <div className="project-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
-          {projects.map(([name, description, file]) => <motion.article className="project" key={name} initial={{opacity:0}} animate={{opacity:1}} transition={{duration:.22}}>
-            <img src={asset(file+'.webp')} width="768" height="512" loading="lazy" alt=""/>
-            <div><h3>{name}</h3><p>{description}</p></div>
-          </motion.article>)}
+        <Heading>Featured Projects</Heading>
+        <div className="project-grid">
+          {projects.map(({name, file, url}) => {
+            const Icon = projectIcons[name]
+            return <motion.article className="project" key={name} initial={{opacity:0}} animate={{opacity:1}} transition={{duration:.22}}>
+              <a href={url} target="_blank" rel="noopener noreferrer" aria-label={name + ' on Google Drive (opens in a new tab)'}>
+                {file
+                  ? <img className="project-cover" src={asset(file+'.webp')} width="768" height="512" loading="lazy" alt=""/>
+                  : <div className="project-cover project-icon" aria-hidden="true"><Icon size={34}/></div>}
+                <div className="project-info">
+                  <h3>{name}</h3>
+                  <span>Google Drive <ExternalLink size={13} aria-hidden="true"/></span>
+                </div>
+              </a>
+            </motion.article>
+          })}
         </div>
       </section>
 
@@ -131,6 +149,10 @@ function App() {
         <div className="freelance"><h3>Freelance Clients <span>2018–2026</span></h3><ul>{clients.map(client => <li key={client}>{client}</li>)}</ul></div>
       </section>
 
+      <section id="summary" className="panel summary">
+        <Heading>Professional Summary</Heading>
+        {summary.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+      </section>
     </main>
     <footer><span>© 2026 Chetan Mahajan</span><a href="#home">Back to top <ChevronDown size={16} className="up"/></a></footer>
   </MotionConfig>

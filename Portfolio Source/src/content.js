@@ -19,11 +19,22 @@ export const software = [
 ]
 export const aiSkills = ['Prompt Writing', 'AI Creative Designs', 'AI Assisted Coding', 'AI Research & Analysis']
 export const aiTools = ['ChatGPT', 'Gemini', 'Claude', 'Lovable', 'GitHub', 'Canva']
+const driveFolder = id => 'https://drive.google.com/drive/folders/' + id + '?usp=sharing'
 export const projects = [
-  ['Motion Graphics', 'Explainer & animation video', 'motion'],
-  ['Graphic Design', 'Branding & creatives', 'branding'],
-  ['UI/UX Design', 'Web & app interfaces', 'interface'],
-  ['Social Media Ads', 'Branding & promotional design', 'social'],
+  {name:'Promotional', file:'social', url:driveFolder('1mSW7xTx0Wg84okcYVc_t9dBhFPD0oIld')},
+  {name:'Slideshow', url:driveFolder('1a3oV4Ue6cg0cazXc-ZWmPoLwxXaruH7Y')},
+  {name:'Motion Graphics', file:'motion', url:driveFolder('1UriowDv0-H8wnmczI4JilwaYXicGWPB8')},
+  {name:'Logo Design', url:driveFolder('1C4qYGPLT7vjpuDDbAqo2qkxkQ4QqwCxj')},
+  {name:'Graphic Design', file:'branding', url:driveFolder('18katN3oD9Ml9yTotXFj8a6Z3WR3jpRRX')},
+  {name:'UI / UX Work', file:'interface', url:driveFolder('1q2LEMUxMecBDPpUmbwytg4YvLKmF5c-l')},
+  {name:'Title Animation', url:driveFolder('1N4Jf5uqsnm-H85cCmMw00rjqACgMW6_J')},
+  {name:'Video Editing', url:driveFolder('1YuHZw4997GHwKYM-nj3e1QDo5iWUlYRL')},
+  {name:'Showreel (All in One)', url:driveFolder('1JVm_F0oJp8_c8q8pW6E1TACl9jcXR371')},
+]
+export const summary = [
+  'I combine creative thinking, technical understanding, and strategic problem-solving to help brands build a strong and consistent digital presence. With knowledge of HTML, CSS, and JavaScript, I understand the fundamentals of web design and digital experiences.',
+  'My strengths include storyboarding, visual storytelling, typography, branding, and creative research. I can analyze a brand’s digital presence, understand its visual communication, identify improvement opportunities, and develop creative solutions aligned with its business goals.',
+  'I also bring strong client coordination, project management, and collaboration skills, supported by a dedicated, responsible, adaptable, and detail-oriented approach to every project. I believe in taking ownership, maintaining quality, meeting commitments, and continuously improving my work.',
 ]
 export const education = [
   ['2006', 'S.S.C.', 'Shivaji University, Maharashtra'],
