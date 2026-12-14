@@ -19,10 +19,11 @@
   ];
 
   function addBooking(main, email) {
-    const section = document.createElement('section');
-    section.className = 'panel portfolio-booking';
+    const section = document.createElement('dialog');
+    section.className = 'portfolio-booking';
     section.id = 'booking';
-    section.innerHTML = '<h2>Book Enquiry / Interview</h2><form><div class="booking-fields"></div><button type="submit">Send Enquiry</button><p class="booking-status" role="status"></p><p class="booking-note" id="booking-note">To save both of us time please mention details.</p></form>';
+    section.setAttribute('aria-labelledby', 'booking-title');
+    section.innerHTML = '<div class="booking-header"><h2 id="booking-title">Book Enquiry / Interview</h2><button type="button" class="booking-close" aria-label="Close booking">×</button></div><form><div class="booking-fields"></div><button type="submit">Submit</button><p class="booking-status" role="status"></p><p class="booking-note" id="booking-note">To save both of us time please mention details.</p></form>';
     const form = section.querySelector('form');
     form.setAttribute('aria-describedby', 'booking-note');
     const grid = form.querySelector('.booking-fields');
@@ -34,9 +35,8 @@
       label.append(input);
       grid.append(label);
     }
-    const button = form.querySelector('button');
+    const button = form.querySelector('button[type="submit"]');
     const status = form.querySelector('.booking-status');
-    if (!BOOKING_ENDPOINT) button.textContent = 'Open Email Draft';
 
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
@@ -73,15 +73,26 @@
         button.disabled = false;
       }
     });
-    main.append(section);
-    const contact = document.querySelector('.contacts');
-    if (contact) {
-      const link = document.createElement('a');
-      link.className = 'portfolio-booking-link';
-      link.href = '#booking';
-      link.textContent = 'Book Enquiry / Interview';
-      contact.after(link);
-    }
+    const actions = main.querySelector('#home .actions');
+    if (!actions) return;
+    const trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.className = 'button outline portfolio-booking-trigger';
+    trigger.textContent = 'Book Enquiry / Interview';
+    trigger.setAttribute('aria-haspopup', 'dialog');
+    trigger.setAttribute('aria-controls', section.id);
+    const work = actions.querySelector('a[href="#projects"]');
+    if (work) work.after(trigger);
+    else actions.append(trigger);
+    document.body.append(section);
+    trigger.addEventListener('click', () => section.showModal());
+    section.querySelector('.booking-close').addEventListener('click', () => section.close());
+    section.addEventListener('click', (event) => {
+      if (event.target !== section) return;
+      const rect = section.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) section.close();
+    });
+    section.addEventListener('close', () => trigger.focus());
   }
 
   function addChat() {
