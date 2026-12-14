@@ -8,22 +8,13 @@ export const skillGroups = [
   [
     "AI & Generative AI",
     [
-      "Artificial Intelligence (AI)",
       "Generative AI",
-      "AI Literacy",
       "Prompt Engineering",
-      "AI Enablement",
       "AI-Assisted Design",
-      "AI-Assisted Coding"
-    ]
-  ],
-  [
-    "AI Tools",
-    [
+      "AI-Assisted Coding",
       "ChatGPT",
       "Google Gemini",
-      "Claude",
-      "Lovable"
+      "Claude"
     ]
   ],
   [
@@ -32,7 +23,6 @@ export const skillGroups = [
       "HTML",
       "CSS",
       "JavaScript",
-      "Web Design",
       "GitHub",
       "Supabase",
       "Firebase"
@@ -41,7 +31,6 @@ export const skillGroups = [
   [
     "UI/UX Design",
     [
-      "UI/UX Design",
       "Figma",
       "UX Research",
       "Canva"
@@ -51,14 +40,20 @@ export const skillGroups = [
     "Motion & Visual Design",
     [
       "Motion Graphics",
-      "Graphic Design",
       "Animation",
       "Title Animation",
-      "Typography",
+      "Typography"
+    ]
+  ],
+  [
+    "Graphic Design",
+    [
       "Logo Design",
       "Visual Storytelling",
       "Storyboarding",
-      "Social Media Graphic Design"
+      "Social Media Graphic Design",
+      "Brand Guidelines",
+      "Promotional Materials"
     ]
   ],
   [
@@ -67,9 +62,9 @@ export const skillGroups = [
       "Video Editing",
       "Film Production",
       "Color Correction",
-      "Visual Effects (VFX)",
       "Rotoscoping",
-      "Green Screen Keying"
+      "Green Screen Keying",
+      "Visual Effects"
     ]
   ],
   [
@@ -78,8 +73,7 @@ export const skillGroups = [
       "Adobe Photoshop",
       "Adobe After Effects",
       "Adobe Premiere Pro",
-      "Adobe Illustrator",
-      "Adobe Audition"
+      "Adobe Illustrator"
     ]
   ],
   [
@@ -88,15 +82,15 @@ export const skillGroups = [
       "Cinema 4D",
       "KeyShot",
       "Silhouette FX",
-      "Mocha Pro",
-      "PFTrack",
-      "Element 3D"
+      "Element 3D",
+      "Mocha Pro"
     ]
   ],
   [
     "Audio Production",
     [
       "Audio Editing",
+      "Adobe Audition",
       "FL Studio"
     ]
   ],
@@ -105,13 +99,11 @@ export const skillGroups = [
     [
       "Business Workflow Analysis",
       "Innovation",
-      "Critical Thinking",
       "Complex Problem Solving",
       "Task Management",
       "Teamwork",
-      "Google Workspace",
-      "Google Sheets",
-      "Microsoft Office"
+      "Microsoft Office",
+      "Google Workspace"
     ]
   ],
   [
@@ -119,11 +111,11 @@ export const skillGroups = [
     [
       "TradingView",
       "Pine Script",
+      "Technical Indicator Development",
       "Risk Management",
       "Trading Psychology",
       "Chart Pattern Analysis",
-      "Price Action Trading",
-      "Technical Indicator Development"
+      "Price Action Trading"
     ]
   ]
 ]

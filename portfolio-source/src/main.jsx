@@ -6,7 +6,7 @@ import {clients, courses, education, email, jobs, location, phones, projects, sk
 import './style.css'
 
 const nav = [['Home','home'], ['About','about'], ['Education','education'], ['Skills','skills'], ['Projects','projects'], ['Experience','experience'], ['Contact','contact']]
-const skillArtwork = ["interface.webp","skill-ai-tools.jpg","interface.webp","social.webp","motion.webp","motion.webp","branding.webp","skill-3d-vfx.jpg","skill-audio.jpg","branding.webp","interface.webp"]
+const skillArtwork = ["skill-ai-tools.jpg","interface.webp","social.webp","motion.webp","branding.webp","editing.webp","branding.webp","skill-3d-vfx.jpg","skill-audio.jpg","branding.webp","interface.webp"]
 const asset = (name) => globalThis.portfolioPreviewAssets?.[name] ?? import.meta.env.BASE_URL + name
 
 function Heading({children, icon: Icon}) {
