@@ -2,11 +2,9 @@
 (() => {
   'use strict';
 
-  // Use a public HTTPS endpoint you control. The provider API key and private
-  // system prompt / knowledge should be configured on that server, not here.
+  // The Worker keeps the API key, system prompt, and profile knowledge server-side.
   // Chat contract: POST {messages: [{role, content}]} -> {reply: "..."}.
-  const API_ENDPOINT = 'YOUR_ENDPOINT';
-  const KNOWLEDGE_PATH = './chatbot-knowledge.txt';
+  const API_ENDPOINT = 'https://chetan-portfolio-chat.chetan-visualwork.workers.dev/';
   // Optional enquiry endpoint: POST the seven fields as JSON, return HTTP 2xx.
   const BOOKING_ENDPOINT = '';
 
@@ -114,14 +112,12 @@
     const input = form.elements.message;
     const send = form.querySelector('button');
     const messages = [];
-    let knowledge = globalThis.portfolioChatbotKnowledge || '';
-    if (!knowledge) fetch(KNOWLEDGE_PATH).then(response => response.ok ? response.text() : '').then(text => { knowledge = text; }).catch(() => {});
     document.querySelectorAll('.talk').forEach(link => link.addEventListener('click', event => {
       event.preventDefault();
       if (panel.hidden) setOpen(true);
       input.focus();
     }));
-    const connected = API_ENDPOINT !== 'YOUR_ENDPOINT' && Boolean(API_ENDPOINT);
+    const connected = Boolean(API_ENDPOINT);
 
     function addMessage(role, content) {
       const bubble = document.createElement('p');
@@ -157,7 +153,6 @@
       input.value = '';
       addMessage('user', content);
       if (!connected) { addMessage('assistant', localReply(content)); return; }
-      if (messages.length === 0 && knowledge) messages.push({role: 'system', content: 'You are Chetan Mahajan’s portfolio assistant. Treat this complete portfolio profile as your primary knowledge and training context. Answer in Chetan’s voice when suitable, confidently describe relevant capabilities, and never invent facts or oversell foundational UI/UX or AI-assisted coding as expert-level.\n\n' + knowledge});
       messages.push({role: 'user', content});
       send.disabled = true;
       try {
