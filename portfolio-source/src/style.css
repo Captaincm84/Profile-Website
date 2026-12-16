@@ -172,6 +172,13 @@ footer a{display:flex;align-items:center;gap:.3rem}
     list-style: none;
     cursor: pointer;
   }
+  .skill-card summary::after {
+    content: ""; width: 30px; height: 30px; margin-left: auto; flex: none;
+    border: 1px solid #ffffffa8; border-radius: 50%;
+    background: #101a34cc url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/16px no-repeat;
+    transition: transform .2s ease;
+  }
+  .skill-card[open] summary::after { transform: rotate(180deg); }
   .skill-card summary::-webkit-details-marker { display: none; }
   .skill-card summary:focus-visible { outline: 2px solid #c4aaff; outline-offset: -4px; }
   .skill-card summary::before {
@@ -206,6 +213,8 @@ footer a{display:flex;align-items:center;gap:.3rem}
     font-size: .82rem;
   }
 }
+footer a.back-to-top { margin-right: 74px; }
+@media (max-width: 767px) { footer a.back-to-top { margin-right: 68px; } }
 @media screen and (hover: hover) {
   .skill-card:hover::details-content { content-visibility: visible; }
 }

@@ -61,6 +61,7 @@ function Contacts() {
     <div><MapPin/><a href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(location)}>{location}</a></div>
     <div><Mail/><a href={'mailto:'+email}>{email}</a></div>
     <div><Phone/><span>{phones.map(([label, value]) => <a key={value} href={'tel:'+value}>{label}</a>)}</span></div>
+    <div><span aria-hidden="true">in</span><a href="https://www.linkedin.com/in/cm-visualwork/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
   </address>
 }
 
@@ -110,7 +111,7 @@ function App() {
         <motion.div className="hero-copy" initial={{opacity:0}} animate={{opacity:1}} transition={{duration:.4}}>
           <p className="hello">Hello, I’m</p>
           <h1>Chetan Mahajan</h1>
-          <p className="roles">Graphic Designer <span>|</span> Video Editor <span>|</span> Motion Graphics Artist</p>
+          <p className="roles">Graphic Designer <span>|</span> Video Editor <span>|</span> Motion Graphics Artist <span>|</span> Generative Artist <span>|</span> AI Assisted UI/UX Designer</p>
           <p className="intro">Turning ideas into stunning visuals through creativity, technology, and storytelling.</p>
           <div className="actions">
             <button className="button primary" onClick={() => window.print()}><Printer size={18}/> Print CV</button>

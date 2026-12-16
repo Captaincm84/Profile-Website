@@ -6,7 +6,7 @@
   // system prompt / knowledge should be configured on that server, not here.
   // Chat contract: POST {messages: [{role, content}]} -> {reply: "..."}.
   const API_ENDPOINT = 'YOUR_ENDPOINT';
-  // Optional enquiry endpoint: POST the six fields as JSON, return HTTP 2xx.
+  // Optional enquiry endpoint: POST the seven fields as JSON, return HTTP 2xx.
   const BOOKING_ENDPOINT = '';
 
   const fields = [
@@ -14,8 +14,9 @@
     ['contactNumber', 'Contact Number', 'tel', 'tel'],
     ['emailAddress', 'Email Address', 'email', 'email'],
     ['companyName', 'Company Name', 'text', 'organization'],
-    ['designation', 'Designation / Vacancy Name', 'text', 'organization-title'],
+    ['designation', 'Vacancy', 'text', 'organization-title'],
     ['location', 'Location', 'text', 'address-level2'],
+    ['workMode', 'Work Mode', 'select', ''],
   ];
 
   function addBooking(main, email) {
@@ -23,15 +24,19 @@
     section.className = 'portfolio-booking';
     section.id = 'booking';
     section.setAttribute('aria-labelledby', 'booking-title');
-    section.innerHTML = '<div class="booking-header"><h2 id="booking-title">Book Enquiry / Interview</h2><button type="button" class="booking-close" aria-label="Close booking">×</button></div><form><div class="booking-fields"></div><button type="submit">Submit</button><p class="booking-status" role="status"></p><p class="booking-note" id="booking-note">To save both of us time please mention details.</p></form>';
+    section.innerHTML = '<div class="booking-header"><h2 id="booking-title">Schedule interview</h2><button type="button" class="booking-close" aria-label="Close booking">×</button></div><form><div class="booking-fields"></div><button type="submit">Submit</button><p class="booking-status" role="status"></p><p class="booking-note" id="booking-note">To save both of us time please mention details.</p></form>';
     const form = section.querySelector('form');
     form.setAttribute('aria-describedby', 'booking-note');
     const grid = form.querySelector('.booking-fields');
     for (const [name, title, type, autocomplete] of fields) {
       const label = document.createElement('label');
       label.textContent = title;
-      const input = document.createElement('input');
-      Object.assign(input, {name, type, autocomplete, required: true, maxLength: 150});
+      const input = type === 'select' ? document.createElement('select') : document.createElement('input');
+      if (type === 'select') {
+        input.add(new Option('Choose work mode', ''));
+        for (const option of ['WFM', 'WFO', 'Hybrid']) input.add(new Option(option, option));
+      }
+      Object.assign(input, {name, required: true, ...(type === 'select' ? {} : {type, autocomplete, maxLength: 150})});
       label.append(input);
       grid.append(label);
     }
@@ -44,7 +49,7 @@
       for (const [name] of fields) {
         details[name] = details[name].trim();
         if (!details[name]) {
-          status.textContent = 'Please complete all six fields.';
+          status.textContent = 'Please complete all seven fields.';
           form.elements.namedItem(name).focus();
           return;
         }
@@ -52,8 +57,8 @@
       if (!BOOKING_ENDPOINT) {
         if (!email) { status.textContent = 'An enquiry email address is unavailable.'; return; }
         const body = fields.map(([name, title]) => title + ': ' + details[name]).join('\r\n');
-        status.textContent = 'Send the draft from your email app to finish your enquiry.';
-        window.location.href = email + '?subject=' + encodeURIComponent('Interview / enquiry') + '&body=' + encodeURIComponent(body);
+      status.textContent = 'Send the draft from your email app to finish your interview request.';
+        window.location.href = email + '?subject=' + encodeURIComponent('Schedule interview') + '&body=' + encodeURIComponent(body);
         return;
       }
       button.disabled = true;
@@ -78,7 +83,7 @@
     const trigger = document.createElement('button');
     trigger.type = 'button';
     trigger.className = 'button outline portfolio-booking-trigger';
-    trigger.textContent = 'Book Enquiry / Interview';
+    trigger.textContent = 'Schedule Interview';
     trigger.setAttribute('aria-haspopup', 'dialog');
     trigger.setAttribute('aria-controls', section.id);
     const work = actions.querySelector('a[href="#projects"]');
@@ -108,6 +113,11 @@
     const input = form.elements.message;
     const send = form.querySelector('button');
     const messages = [];
+    document.querySelectorAll('.talk').forEach(link => link.addEventListener('click', event => {
+      event.preventDefault();
+      if (panel.hidden) setOpen(true);
+      input.focus();
+    }));
     const connected = API_ENDPOINT !== 'YOUR_ENDPOINT' && Boolean(API_ENDPOINT);
 
     function addMessage(role, content) {
@@ -125,7 +135,7 @@
       else toggle.focus();
     }
     function localReply(message) {
-      if (/\b(interview|booking|book|enquiry|contact|hire)\b/i.test(message)) return 'Use the Book Enquiry / Interview form or the contact details in About Me.';
+      if (/\b(interview|booking|book|enquiry|contact|hire)\b/i.test(message)) return 'Use the Schedule Interview form or the contact details in About Me.';
       if (/\b(projects?|portfolio|work|showreel)\b/i.test(message)) return 'Featured Projects contains links to the project folders and showreel.';
       if (/\b(skills?|software|tools?|services?)\b/i.test(message)) return 'Open a category in Skills & Software to see the tools and skills.';
       return 'I can point you to projects, skills, or interview enquiries. Ask about one of those.';

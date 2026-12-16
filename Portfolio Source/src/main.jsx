@@ -1,15 +1,59 @@
 import React, {useEffect, useRef, useState} from 'react'
 import {createRoot} from 'react-dom/client'
 import {MotionConfig, motion} from 'framer-motion'
-import {BriefcaseBusiness, Check, ChevronDown, ChevronLeft, ChevronRight, ExternalLink, GraduationCap, Mail, MapPin, Menu, Phone, Play, Printer, Send, X} from 'lucide-react'
-import {aiSkills, aiTools, clients, education, email, jobs, location, phones, projects, software, summary} from './content'
+import {BriefcaseBusiness, ChevronDown, GraduationCap, Mail, MapPin, Menu, Phone, Play, Printer, Send, X} from 'lucide-react'
+import {clients, courses, education, email, jobs, location, phones, projects, skillGroups} from './content'
 import './style.css'
 
-const nav = [['Home','home'], ['About','about'], ['Skills','skills'], ['Projects','projects'], ['Education','education'], ['Experience','experience'], ['Contact','contact']]
+const nav = [['Home','home'], ['About','about'], ['Education','education'], ['Skills','skills'], ['Projects','projects'], ['Experience','experience'], ['Contact','contact']]
+const skillArtwork = ["skill-ai-tools.jpg","interface.webp","social.webp","motion.webp","branding.webp","editing.webp","branding.webp","skill-3d-vfx.jpg","skill-audio.jpg","branding.webp","interface.webp"]
 const asset = (name) => globalThis.portfolioPreviewAssets?.[name] ?? import.meta.env.BASE_URL + name
 
 function Heading({children, icon: Icon}) {
   return <h2>{Icon && <Icon size={20} aria-hidden="true"/>}{children}</h2>
+}
+
+
+function Projects() {
+  const track = useRef(null)
+  const [edges, setEdges] = useState({start: true, end: false})
+
+  function syncEdges() {
+    const list = track.current
+    const start = list.scrollLeft < 2
+    const end = list.scrollWidth - list.clientWidth - list.scrollLeft < 2
+    setEdges(current => current.start === start && current.end === end ? current : {start, end})
+  }
+
+  useEffect(() => {
+    const observer = new ResizeObserver(syncEdges)
+    observer.observe(track.current)
+    return () => observer.disconnect()
+  }, [])
+
+  function move(direction) {
+    const list = track.current
+    const [first, second] = list.children
+    list.scrollBy({left: direction * (second.offsetLeft - first.offsetLeft)})
+  }
+
+  return <section id="projects" className="panel" aria-labelledby="projects-title">
+    <div className="project-heading">
+      <h2 id="projects-title">Featured Projects</h2>
+      <div className="project-controls" role="group" aria-label="Project carousel controls">
+        <button type="button" aria-label="Previous projects" aria-controls="project-track" disabled={edges.start} onClick={() => move(-1)}>‹</button>
+        <button type="button" aria-label="Next projects" aria-controls="project-track" disabled={edges.end} onClick={() => move(1)}>›</button>
+      </div>
+    </div>
+    <ul id="project-track" className="project-track" ref={track} onScroll={syncEdges} aria-label="Project folders">
+      {projects.map(([name, file, folder]) => <li className="project" key={folder}>
+        <a href={`https://drive.google.com/drive/folders/${folder}?usp=sharing`} target="_blank" rel="noopener noreferrer" aria-label={`${name} on Google Drive (opens in a new tab)`}>
+          <img className="project-cover" src={asset(file + '.webp')} width="768" height="512" loading="lazy" alt="" />
+          <div className="project-info"><h3>{name}</h3><span>Google Drive ↗</span></div>
+        </a>
+      </li>)}
+    </ul>
+  </section>
 }
 
 function Contacts() {
@@ -17,54 +61,8 @@ function Contacts() {
     <div><MapPin/><a href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(location)}>{location}</a></div>
     <div><Mail/><a href={'mailto:'+email}>{email}</a></div>
     <div><Phone/><span>{phones.map(([label, value]) => <a key={value} href={'tel:'+value}>{label}</a>)}</span></div>
+    <div><span aria-hidden="true">in</span><a href="https://www.linkedin.com/in/cm-visualwork/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
   </address>
-}
-
-function FeaturedProjects() {
-  const trackRef = useRef(null)
-  const [edges, setEdges] = useState({start:true, end:false})
-
-  function syncEdges() {
-    const track = trackRef.current
-    const start = track.scrollLeft < 2
-    const end = track.scrollWidth - track.clientWidth - track.scrollLeft < 2
-    setEdges(previous => previous.start === start && previous.end === end ? previous : {start, end})
-  }
-
-  useEffect(() => {
-    const observer = new ResizeObserver(syncEdges)
-    observer.observe(trackRef.current)
-    return () => observer.disconnect()
-  }, [])
-
-  function slide(direction) {
-    if (direction < 0 ? edges.start : edges.end) return
-    const track = trackRef.current
-    const [first, second] = track.children
-    const step = second.offsetLeft - first.offsetLeft
-    track.scrollBy({left: direction * step})
-  }
-
-  return <section id="projects" className="panel" aria-labelledby="projects-title">
-    <div className="project-heading">
-      <h2 id="projects-title">Featured Projects</h2>
-      <div className="project-controls" role="group" aria-label="Project carousel controls">
-        <button type="button" aria-label="Previous projects" aria-controls="project-track" aria-disabled={edges.start} onClick={() => slide(-1)}><ChevronLeft aria-hidden="true" size={20}/></button>
-        <button type="button" aria-label="Next projects" aria-controls="project-track" aria-disabled={edges.end} onClick={() => slide(1)}><ChevronRight aria-hidden="true" size={20}/></button>
-      </div>
-    </div>
-    <ul id="project-track" className="project-track" ref={trackRef} onScroll={syncEdges} aria-label="Project folders">
-      {projects.map(({name, file, url}) => <li className="project" key={url}>
-        <a href={url} target="_blank" rel="noopener noreferrer" aria-label={name + ' on Google Drive (opens in a new tab)'}>
-          <img className="project-cover" src={asset(file+'.webp')} width="768" height="512" loading="lazy" alt=""/>
-          <div className="project-info">
-            <h3>{name}</h3>
-            <span>Google Drive <ExternalLink size={13} aria-hidden="true"/></span>
-          </div>
-        </a>
-      </li>)}
-    </ul>
-  </section>
 }
 
 function App() {
@@ -113,14 +111,14 @@ function App() {
         <motion.div className="hero-copy" initial={{opacity:0}} animate={{opacity:1}} transition={{duration:.4}}>
           <p className="hello">Hello, I’m</p>
           <h1>Chetan Mahajan</h1>
-          <p className="roles">Graphic Designer <span>|</span> Video Editor <span>|</span> Motion Graphics Artist</p>
+          <p className="roles">Graphic Designer <span>|</span> Video Editor <span>|</span> Motion Graphics Artist <span>|</span> Generative Artist <span>|</span> AI Assisted UI/UX Designer</p>
           <p className="intro">Turning ideas into stunning visuals through creativity, technology, and storytelling.</p>
           <div className="actions">
             <button className="button primary" onClick={() => window.print()}><Printer size={18}/> Print CV</button>
             <a className="button outline" href="#projects">View My Work <Play size={15} fill="currentColor"/></a>
           </div>
           <dl className="stats">
-            {[['12+', 'Years of experience'], ['100+', 'Projects completed'], ['100%', 'Dedication']].map(([value,label]) => <div key={label}><dd>{value}</dd><dt>{label}</dt></div>)}
+            {[['12+', 'Years of experience'], ['10+', 'Technical skills'], ['100%', 'Dedication']].map(([value,label]) => <div key={label}><dd>{value}</dd><dt>{label}</dt></div>)}
           </dl>
         </motion.div>
         <div className="portrait"><div className="orb"/><div className="beam"/><img src={asset('portrait.webp')} width="309" height="446" alt="Original stylized 3D portrait of Chetan Mahajan"/></div>
@@ -131,29 +129,37 @@ function App() {
         <Contacts/>
       </section>
 
-      <section id="skills" className="panel">
-        <Heading>Software Proficiency</Heading>
-        <div className="software">
-          {software.map(([mark, name, score, color]) => <div className="tool" key={name}>
-            <span className="mark" aria-hidden="true" style={{'--mark':color}}>{mark}</span>
-            <div id={'skill-'+mark} className="tool-name">{name}</div>
-            <div className="meter" role="meter" aria-labelledby={'skill-'+mark} aria-valuemin={0} aria-valuemax={100} aria-valuenow={score}><span style={{width:score+'%'}}/></div>
-            <span className="score" aria-hidden="true">{score}%</span>
-          </div>)}
-        </div>
-        <div className="ai">
-          <h3>AI Skills</h3>
-          <div className="ai-grid">{aiSkills.map(skill => <div key={skill}><Check size={17}/><span>{skill}<small>Intermediate</small></span></div>)}</div>
-          <p className="ai-tools">{aiTools.join(' · ')}</p>
-        </div>
-      </section>
-
-      <FeaturedProjects/>
-
       <section id="education" className="panel">
         <Heading icon={GraduationCap}>Education & Training</Heading>
         <ol className="education">{education.map(([year,title,school]) => <li key={title}><time>{year}</time><h3>{title}</h3>{school && <p>{school}</p>}</li>)}</ol>
+        <div className="cert-card cert-timeline">
+          <h3>Certifications</h3>
+            <p>Google AI Essentials · Coursera</p>
+            <time className="cert-year" dateTime="2026">2026</time>
+            <ul className="certifications">
+              {courses.map(([title]) => (
+                <li key={title}>{title}</li>
+              ))}
+            </ul>
+        </div>
       </section>
+
+      <section id="skills" className="panel">
+        <Heading>Skills &amp; Software</Heading>
+        <div className="skill-groups">
+          {skillGroups.map(([category, skills], index) => (
+            <details className="skill-group skill-card" key={category}>
+              <summary>
+                <img src={asset(skillArtwork[index])} alt="" loading="lazy" />
+                <h3>{category}</h3>
+              </summary>
+              <ul className="skill-tags">{skills.map(skill => <li key={skill}>{skill}</li>)}</ul>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <Projects />
 
       <section id="experience" className="panel">
         <Heading icon={BriefcaseBusiness}>Work Experience</Heading>
@@ -170,12 +176,22 @@ function App() {
         <div className="freelance"><h3>Freelance Clients <span>2018–2026</span></h3><ul>{clients.map(client => <li key={client}>{client}</li>)}</ul></div>
       </section>
 
+      <section id="languages" className="panel">
+        <Heading>Languages</Heading>
+        <ul className="language-list">
+          {['Marathi', 'Hindi', 'English'].map(language => <li key={language}>{language}</li>)}
+        </ul>
+      </section>
+
       <section id="summary" className="panel summary">
         <Heading>Professional Summary</Heading>
-        {summary.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+        <p>I combine creative thinking, technical understanding, and strategic problem-solving to help brands build a strong and consistent digital presence. With knowledge of <strong>HTML</strong>, <strong>CSS</strong>, and <strong>JavaScript</strong>, I understand the fundamentals of web design and digital experiences.</p>
+          <p>My strengths include <strong>storyboarding</strong>, <strong>visual storytelling</strong>, <strong>typography</strong>, <strong>branding</strong>, and <strong>creative research</strong>. I can analyze a brand’s digital presence, understand its visual communication, identify improvement opportunities, and develop creative solutions aligned with its business goals.</p>
+          <p>I also bring strong <strong>client coordination</strong>, <strong>project management</strong>, and collaboration skills, supported by a dedicated, responsible, adaptable, and detail-oriented approach to every project. I believe in taking ownership, maintaining quality, meeting commitments, and continuously improving my work.</p>
+          <p>I <strong>supervised video production</strong> for <strong>government projects</strong>, including a <strong>major nationwide course</strong>, and helped <strong>teach production software</strong> to junior team members.</p>
       </section>
     </main>
-    <footer><span>© 2026 Chetan Mahajan</span><a href="#home">Back to top <ChevronDown size={16} className="up"/></a></footer>
+    <footer><span>© 2026 Chetan Mahajan</span><a href="#home" className="back-to-top">Back to top <ChevronDown size={16} className="up"/></a></footer>
   </MotionConfig>
 }
 

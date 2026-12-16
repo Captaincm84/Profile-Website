@@ -12,6 +12,7 @@
   width: 100%; min-width: 0; padding: .64rem .7rem; font: inherit;
   color: #f0f2ff; border: 1px solid var(--interaction-line); border-radius: 8px; background: var(--interaction-input);
 }
+.booking-fields select { width: 100%; min-width: 0; padding: .64rem .7rem; font: inherit; color: #f0f2ff; border: 1px solid var(--interaction-line); border-radius: 8px; background: var(--interaction-input); }
 .portfolio-booking button, .portfolio-chat button {
   color: white; background: var(--interaction-accent); border: 0; border-radius: 8px; padding: .62rem .85rem; font: inherit; font-weight: 650; cursor: pointer;
 }
