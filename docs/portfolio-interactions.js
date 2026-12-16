@@ -6,6 +6,7 @@
   // system prompt / knowledge should be configured on that server, not here.
   // Chat contract: POST {messages: [{role, content}]} -> {reply: "..."}.
   const API_ENDPOINT = 'YOUR_ENDPOINT';
+  const KNOWLEDGE_PATH = './chatbot-knowledge.txt';
   // Optional enquiry endpoint: POST the seven fields as JSON, return HTTP 2xx.
   const BOOKING_ENDPOINT = '';
 
@@ -113,6 +114,8 @@
     const input = form.elements.message;
     const send = form.querySelector('button');
     const messages = [];
+    let knowledge = globalThis.portfolioChatbotKnowledge || '';
+    if (!knowledge) fetch(KNOWLEDGE_PATH).then(response => response.ok ? response.text() : '').then(text => { knowledge = text; }).catch(() => {});
     document.querySelectorAll('.talk').forEach(link => link.addEventListener('click', event => {
       event.preventDefault();
       if (panel.hidden) setOpen(true);
@@ -135,9 +138,10 @@
       else toggle.focus();
     }
     function localReply(message) {
+      if (/\b(can you|can i|able to|capable|how well|experience|specific task|hire)\b/i.test(message)) return 'Yes, I can take on creative work across graphic design, video editing, motion graphics, and AI-assisted content. I have over 12 years of multimedia experience, foundational UI/UX knowledge, and practical experience with prompting and AI-assisted coding. Tell me about the project and I can suggest suitable deliverables.';
       if (/\b(interview|booking|book|enquiry|contact|hire)\b/i.test(message)) return 'Use the Schedule Interview form or the contact details in About Me.';
       if (/\b(projects?|portfolio|work|showreel)\b/i.test(message)) return 'Featured Projects contains links to the project folders and showreel.';
-      if (/\b(skills?|software|tools?|services?)\b/i.test(message)) return 'Open a category in Skills & Software to see the tools and skills.';
+      if (/\b(skills?|software|tools?|services?|ai|prompt|ui\/?ux|coding|design|editing|motion)\b/i.test(message)) return 'I’m a multimedia creative with 12+ years of experience in graphic design, video editing, motion graphics, branding, and visual storytelling. I’m certified in AI tools and use prompt engineering and generative AI to create and refine content. I also have foundational UI/UX knowledge, working knowledge of HTML, CSS, and JavaScript, and can use AI-assisted coding tools for basic coding tasks. My experience includes storyboarding, creative research, social and print design, video production, animation, and coordinating with creative and development teams. I can confidently contribute to a specific project within these areas; tell me the brief and I’ll explain what I can deliver.';
       return 'I can point you to projects, skills, or interview enquiries. Ask about one of those.';
     }
     addMessage('assistant', connected ? 'Hi! Ask me about this portfolio.' : 'Hi! Portfolio guide mode can help you find projects, skills, and interview enquiries.');
@@ -153,6 +157,7 @@
       input.value = '';
       addMessage('user', content);
       if (!connected) { addMessage('assistant', localReply(content)); return; }
+      if (messages.length === 0 && knowledge) messages.push({role: 'system', content: 'You are Chetan Mahajan’s portfolio assistant. Treat this complete portfolio profile as your primary knowledge and training context. Answer in Chetan’s voice when suitable, confidently describe relevant capabilities, and never invent facts or oversell foundational UI/UX or AI-assisted coding as expert-level.\n\n' + knowledge});
       messages.push({role: 'user', content});
       send.disabled = true;
       try {
