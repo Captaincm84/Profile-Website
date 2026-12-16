@@ -61,7 +61,7 @@ function Contacts() {
     <div><MapPin/><a href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(location)}>{location}</a></div>
     <div><Mail/><a href={'mailto:'+email}>{email}</a></div>
     <div><Phone/><span>{phones.map(([label, value]) => <a key={value} href={'tel:'+value}>{label}</a>)}</span></div>
-    <div><span aria-hidden="true">in</span><a href="https://www.linkedin.com/in/cm-visualwork/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
+    <div><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1"/><path d="M8 11v5M12 16v-5m0 2a2 2 0 0 1 4 0v3"/></svg><a href="https://www.linkedin.com/in/cm-visualwork/" target="_blank" rel="noopener noreferrer">in/cm-visualwork/</a></div>
   </address>
 }
 
@@ -121,7 +121,7 @@ function App() {
             {[['12+', 'Years of experience'], ['10+', 'Technical skills'], ['100%', 'Dedication']].map(([value,label]) => <div key={label}><dd>{value}</dd><dt>{label}</dt></div>)}
           </dl>
         </motion.div>
-        <div className="portrait"><div className="orb"/><div className="beam"/><img src={asset('portrait.webp')} width="309" height="446" alt="Original stylized 3D portrait of Chetan Mahajan"/></div>
+        <div className="portrait"><div className="orb"/><div className="beam"/><div className="avatar-figure"><img src={asset('portrait.webp')} width="309" height="446" alt="Stylized 3D portrait of Chetan Mahajan wearing thin framed spectacles"/><svg className="avatar-glasses" viewBox="0 0 309 446" aria-hidden="true"><g fill="none" stroke="#292735" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" opacity=".92"><path d="M99 90 Q101 86 107 86 H137 Q144 87 145 94 L143 108 Q142 114 136 115 H111 Q105 114 103 109 L99 96 Q98 93 99 90Z"/><path d="M164 94 Q165 87 172 86 H202 Q208 86 210 90 L210 96 L206 109 Q204 114 198 115 H173 Q167 114 166 108Z"/><path d="M144 97 Q154 93 165 97"/><path d="M99 93 L91 90"/><path d="M210 93 L219 90"/></g><g fill="none" stroke="#e6dfff" strokeWidth=".7" strokeLinecap="round" opacity=".55"><path d="M102 91 Q104 88 109 88 H135"/><path d="M169 91 Q171 88 175 88 H199"/></g></svg></div></div>
       </section>
 
       <section id="about" className="panel about grid gap-6 md:grid-cols-[1.7fr_1fr]">
