@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "chetan-portfolio-chat",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-16",
+  "vars": {
+    "MODEL": "openai/gpt-4o-mini",
+    "ALLOWED_ORIGIN": "https://captaincm84.github.io"
+  }
+}
