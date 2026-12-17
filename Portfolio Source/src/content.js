@@ -66,6 +66,17 @@ export const education = [
 export const clients = ['QC Digital Marketing', 'The Murphy Studio', 'Motionalab', 'Trustfort', 'Digiflame', 'FirstCry', 'Multiversity']
 export const jobs = [
   {
+    company: 'On-call (Third-party)', location: 'Remote / On-call', role: 'Content Validation – Government Projects', period: '2024 – Jan 2026',
+    responsibilities: [
+      'Reviewed course videos for editing errors.',
+      'Suggested improvements to video content and editing.',
+      'Ensured overall video quality and consistency.',
+      'Coordinated feedback to maintain a smooth workflow.',
+    ],
+    workLabel: 'E-Learning Course QC',
+    work: ['After Effects', 'Premiere Pro', 'Toon Boom Harmony', 'Adobe Animate', 'Silhouette', 'Photoshop', 'Illustrator'],
+  },
+  {
     company: 'The Murphy Studio', location: 'S.B. Road, Pune', role: 'Motion Graphics Artist', period: 'Feb 2022 – Dec 2022',
     responsibilities: [
       'Delivered creative invitations for clients in different countries.',
@@ -128,16 +139,5 @@ export const jobs = [
       'Checked that sequences followed a logical order and ran smoothly.',
     ],
     work: ['Video ads', 'Testimonials', 'Wedding teasers', 'Corporate documentaries'],
-  },
-  {
-    company: 'On-call (Third-party)', location: 'Remote / On-call', role: 'Content Validation – Government Projects', period: '2024 – Jan 2026',
-    responsibilities: [
-      'Reviewed course videos for editing errors.',
-      'Suggested improvements to video content and editing.',
-      'Ensured overall video quality and consistency.',
-      'Coordinated feedback to maintain a smooth workflow.',
-    ],
-    workLabel: 'E-Learning Course QC',
-    work: ['After Effects', 'Premiere Pro', 'Toon Boom Harmony', 'Adobe Animate', 'Silhouette', 'Photoshop', 'Illustrator'],
   },
 ]
