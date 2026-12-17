@@ -44,10 +44,9 @@ export const skillGroups = [
   ['UI/UX Design', ['Figma', 'UX Research', 'Persona', 'Design System', 'UI Mockups', 'Canva']],
   ['Motion & Visual Design', ['Motion Graphics', 'Animation', 'Title Animation', 'Typography']],
   ['Graphic Design', ['Logo Design', 'Visual Storytelling', 'Storyboarding', 'Social Media Graphic Design', 'Brand Guidelines', 'Promotional Materials']],
-  ['Video & Film Production', ['Video Editing', 'Film Production', 'Color Correction', 'Rotoscoping', 'Green Screen Keying', 'Visual Effects']],
+  ['Video Production', ['Video Editing', 'Film Production', 'Color Correction', 'Rotoscoping', 'Green Screen Keying', 'Visual Effects', 'Audio Editing', 'FL Studio']],
   ['Adobe Software', ['Adobe Photoshop', 'Adobe After Effects', 'Adobe Premiere Pro', 'Adobe Illustrator', 'Adobe Animate']],
   ['3D & VFX Software', ['Cinema 4D', 'KeyShot', 'Silhouette FX', 'Element 3D', 'Mocha Pro']],
-  ['Audio Production', ['Audio Editing', 'Adobe Audition', 'FL Studio']],
   ['Business & Productivity', ['Business Workflow Analysis', 'Innovation', 'Complex Problem Solving', 'Task Management', 'Teamwork', 'Microsoft Office', 'Google Workspace']],
   ['Stock Market', ['TradingView', 'Pine Script', 'Technical Indicator Development', 'Risk Management', 'Trading Psychology', 'Chart Pattern Analysis', 'Price Action Trading']],
 ]
@@ -66,17 +65,6 @@ export const education = [
 ]
 export const clients = ['QC Digital Marketing', 'The Murphy Studio', 'Motionalab', 'Trustfort', 'Digiflame', 'FirstCry', 'Multiversity']
 export const jobs = [
-  {
-    company: 'On-call (Third-party)', location: 'Remote / On-call', role: 'Content Validation – Government Projects', period: '2024 – Jan 2026',
-    responsibilities: [
-      'Reviewed course videos for editing errors.',
-      'Suggested improvements to video content and editing.',
-      'Ensured overall video quality and consistency.',
-      'Coordinated feedback to maintain a smooth workflow.',
-    ],
-    workLabel: 'E-Learning Course QC',
-    work: ['After Effects', 'Premiere Pro', 'Toon Boom Harmony', 'Adobe Animate', 'Silhouette', 'Photoshop', 'Illustrator'],
-  },
   {
     company: 'The Murphy Studio', location: 'S.B. Road, Pune', role: 'Motion Graphics Artist', period: 'Feb 2022 – Dec 2022',
     responsibilities: [
@@ -140,5 +128,16 @@ export const jobs = [
       'Checked that sequences followed a logical order and ran smoothly.',
     ],
     work: ['Video ads', 'Testimonials', 'Wedding teasers', 'Corporate documentaries'],
+  },
+  {
+    company: 'On-call (Third-party)', location: 'Remote / On-call', role: 'Content Validation – Government Projects', period: '2024 – Jan 2026',
+    responsibilities: [
+      'Reviewed course videos for editing errors.',
+      'Suggested improvements to video content and editing.',
+      'Ensured overall video quality and consistency.',
+      'Coordinated feedback to maintain a smooth workflow.',
+    ],
+    workLabel: 'E-Learning Course QC',
+    work: ['After Effects', 'Premiere Pro', 'Toon Boom Harmony', 'Adobe Animate', 'Silhouette', 'Photoshop', 'Illustrator'],
   },
 ]

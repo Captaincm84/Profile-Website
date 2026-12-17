@@ -134,7 +134,6 @@
     document.querySelectorAll('.talk').forEach(link => link.addEventListener('click', event => {
       event.preventDefault();
       if (panel.hidden) setOpen(true);
-      input.focus();
     }));
     const connected = Boolean(API_ENDPOINT);
 
@@ -149,7 +148,7 @@
     function setOpen(open) {
       panel.hidden = !open;
       toggle.setAttribute('aria-expanded', String(open));
-      if (open) { input.focus(); history.scrollTop = history.scrollHeight; }
+      if (open) { history.scrollTop = history.scrollHeight; }
       else toggle.focus();
     }
     function localReply(message) {
