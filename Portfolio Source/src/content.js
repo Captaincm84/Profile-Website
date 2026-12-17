@@ -31,6 +31,26 @@ export const projects = [
   {name:'Video Editing', file:'editing', url:driveFolder('1YuHZw4997GHwKYM-nj3e1QDo5iWUlYRL')},
   {name:'Showreel (All in One)', file:'showreel', url:driveFolder('1JVm_F0oJp8_c8q8pW6E1TACl9jcXR371')},
 ]
+export const courses = [
+  ['Introduction to AI'],
+  ['Maximize Productivity With AI Tools'],
+  ['Discover the Art of Prompting'],
+  ['Use AI Responsibly'],
+  ['Stay Ahead of the AI Curve'],
+]
+export const skillGroups = [
+  ['AI & Generative AI', ['Generative AI', 'Prompt Engineering', 'AI-Assisted Design', 'AI-Assisted Coding', 'ChatGPT', 'Google Gemini', 'Claude']],
+  ['Web Development', ['Basic HTML', 'Basic CSS', 'Basic JavaScript', 'GitHub', 'Supabase', 'Firebase']],
+  ['UI/UX Design', ['Figma', 'UX Research', 'Persona', 'Design System', 'UI Mockups', 'Canva']],
+  ['Motion & Visual Design', ['Motion Graphics', 'Animation', 'Title Animation', 'Typography']],
+  ['Graphic Design', ['Logo Design', 'Visual Storytelling', 'Storyboarding', 'Social Media Graphic Design', 'Brand Guidelines', 'Promotional Materials']],
+  ['Video & Film Production', ['Video Editing', 'Film Production', 'Color Correction', 'Rotoscoping', 'Green Screen Keying', 'Visual Effects']],
+  ['Adobe Software', ['Adobe Photoshop', 'Adobe After Effects', 'Adobe Premiere Pro', 'Adobe Illustrator', 'Adobe Animate']],
+  ['3D & VFX Software', ['Cinema 4D', 'KeyShot', 'Silhouette FX', 'Element 3D', 'Mocha Pro']],
+  ['Audio Production', ['Audio Editing', 'Adobe Audition', 'FL Studio']],
+  ['Business & Productivity', ['Business Workflow Analysis', 'Innovation', 'Complex Problem Solving', 'Task Management', 'Teamwork', 'Microsoft Office', 'Google Workspace']],
+  ['Stock Market', ['TradingView', 'Pine Script', 'Technical Indicator Development', 'Risk Management', 'Trading Psychology', 'Chart Pattern Analysis', 'Price Action Trading']],
+]
 export const summary = [
   'I combine creative thinking, technical understanding, and strategic problem-solving to help brands build a strong and consistent digital presence. With knowledge of HTML, CSS, and JavaScript, I understand the fundamentals of web design and digital experiences.',
   'My strengths include storyboarding, visual storytelling, typography, branding, and creative research. I can analyze a brand’s digital presence, understand its visual communication, identify improvement opportunities, and develop creative solutions aligned with its business goals.',
@@ -46,6 +66,17 @@ export const education = [
 ]
 export const clients = ['QC Digital Marketing', 'The Murphy Studio', 'Motionalab', 'Trustfort', 'Digiflame', 'FirstCry', 'Multiversity']
 export const jobs = [
+  {
+    company: 'On-call (Third-party)', location: 'Remote / On-call', role: 'Content Validation – Government Projects', period: '2024 – Jan 2026',
+    responsibilities: [
+      'Reviewed course videos for editing errors.',
+      'Suggested improvements to video content and editing.',
+      'Ensured overall video quality and consistency.',
+      'Coordinated feedback to maintain a smooth workflow.',
+    ],
+    workLabel: 'E-Learning Course QC',
+    work: ['After Effects', 'Premiere Pro', 'Toon Boom Harmony', 'Adobe Animate', 'Silhouette', 'Photoshop', 'Illustrator'],
+  },
   {
     company: 'The Murphy Studio', location: 'S.B. Road, Pune', role: 'Motion Graphics Artist', period: 'Feb 2022 – Dec 2022',
     responsibilities: [

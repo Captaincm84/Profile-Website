@@ -46,8 +46,8 @@ function Projects() {
       </div>
     </div>
     <ul id="project-track" className="project-track" ref={track} onScroll={syncEdges} aria-label="Project folders">
-      {projects.map(([name, file, folder]) => <li className="project" key={folder}>
-        <a href={`https://drive.google.com/drive/folders/${folder}?usp=sharing`} target="_blank" rel="noopener noreferrer" aria-label={`${name} on Google Drive (opens in a new tab)`}>
+      {projects.map(({name, file, url}) => <li className="project" key={name}>
+        <a href={url} target="_blank" rel="noopener noreferrer" aria-label={`${name} on Google Drive (opens in a new tab)`}>
           <img className="project-cover" src={asset(file + '.webp')} width="768" height="512" loading="lazy" alt="" />
           <div className="project-info"><h3>{name}</h3><span>Google Drive ↗</span></div>
         </a>

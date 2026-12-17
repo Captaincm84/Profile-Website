@@ -5,37 +5,51 @@
   // The Worker keeps the API key, system prompt, and profile knowledge server-side.
   // Chat contract: POST {messages: [{role, content}]} -> {reply: "..."}.
   const API_ENDPOINT = 'https://chetan-portfolio-chat.chetan-visualwork.workers.dev/';
-  // Optional enquiry endpoint: POST the seven fields as JSON, return HTTP 2xx.
-  const BOOKING_ENDPOINT = '';
+  const EMAILJS_SERVICE_ID = 'service_wyquax4';
+  const EMAILJS_TEMPLATE_ID = 'template_v6mrarf';
+  const EMAILJS_PUBLIC_KEY = '3rPWB5Nl2Oy8py53-';
 
   const fields = [
-    ['fullName', 'Full Name', 'text', 'name'],
-    ['contactNumber', 'Contact Number', 'tel', 'tel'],
-    ['emailAddress', 'Email Address', 'email', 'email'],
-    ['companyName', 'Company Name', 'text', 'organization'],
-    ['designation', 'Vacancy', 'text', 'organization-title'],
-    ['location', 'Location', 'text', 'address-level2'],
-    ['workMode', 'Work Mode', 'select', ''],
+    ['fullName', 'Full Name', 'text', 'name', true],
+    ['contactNumber', 'Contact Number', 'tel', 'tel', false],
+    ['emailAddress', 'Email Address', 'email', 'email', true],
+    ['companyName', 'Company Name', 'text', 'organization', true],
+    ['designation', 'Vacancy', 'text', 'organization-title', true],
+    ['location', 'Location', 'text', 'address-level2', false],
+    ['workMode', 'Work Mode', 'select', '', false],
   ];
+
+  let emailJsLoader;
+  function loadEmailJs() {
+    if (window.emailjs) return Promise.resolve(window.emailjs);
+    if (!emailJsLoader) emailJsLoader = new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = 'https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js';
+      script.onload = () => window.emailjs ? resolve(window.emailjs) : reject(new Error('EmailJS did not load'));
+      script.onerror = () => reject(new Error('EmailJS could not load'));
+      document.head.append(script);
+    });
+    return emailJsLoader;
+  }
 
   function addBooking(main, email) {
     const section = document.createElement('dialog');
     section.className = 'portfolio-booking';
     section.id = 'booking';
     section.setAttribute('aria-labelledby', 'booking-title');
-    section.innerHTML = '<div class="booking-header"><h2 id="booking-title">Schedule interview</h2><button type="button" class="booking-close" aria-label="Close booking">×</button></div><form><div class="booking-fields"></div><button type="submit">Submit</button><p class="booking-status" role="status"></p><p class="booking-note" id="booking-note">To save both of us time please mention details.</p></form>';
+    section.innerHTML = '<div class="booking-header"><h2 id="booking-title">Schedule interview</h2><button type="button" class="booking-close" aria-label="Close booking">×</button></div><form><div class="booking-fields"></div><button type="submit">Submit</button><p class="booking-status" role="status"></p><p class="booking-note" id="booking-note">Fields marked * are required. Other details are optional.</p></form>';
     const form = section.querySelector('form');
     form.setAttribute('aria-describedby', 'booking-note');
     const grid = form.querySelector('.booking-fields');
-    for (const [name, title, type, autocomplete] of fields) {
+    for (const [name, title, type, autocomplete, required] of fields) {
       const label = document.createElement('label');
-      label.textContent = title;
+      label.textContent = title + (required ? ' *' : '');
       const input = type === 'select' ? document.createElement('select') : document.createElement('input');
       if (type === 'select') {
         input.add(new Option('Choose work mode', ''));
         for (const option of ['WFM', 'WFO', 'Hybrid']) input.add(new Option(option, option));
       }
-      Object.assign(input, {name, required: true, ...(type === 'select' ? {} : {type, autocomplete, maxLength: 150})});
+      Object.assign(input, {name, required, ...(type === 'select' ? {} : {type, autocomplete, maxLength: 150})});
       label.append(input);
       grid.append(label);
     }
@@ -44,35 +58,28 @@
 
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
-      const details = Object.fromEntries(new FormData(form));
-      for (const [name] of fields) {
-        details[name] = details[name].trim();
-        if (!details[name]) {
-          status.textContent = 'Please complete all seven fields.';
-          form.elements.namedItem(name).focus();
-          return;
-        }
-      }
-      if (!BOOKING_ENDPOINT) {
-        if (!email) { status.textContent = 'An enquiry email address is unavailable.'; return; }
-        const body = fields.map(([name, title]) => title + ': ' + details[name]).join('\r\n');
-      status.textContent = 'Send the draft from your email app to finish your interview request.';
-        window.location.href = email + '?subject=' + encodeURIComponent('Schedule interview') + '&body=' + encodeURIComponent(body);
-        return;
-      }
+      const submitted = new FormData(form);
+      const details = Object.fromEntries(fields.map(([name]) => [name, String(submitted.get(name) || '').trim()]));
       button.disabled = true;
-      status.textContent = 'Submitting enquiry…';
+      status.textContent = 'Sending interview request…';
       try {
-        const response = await fetch(BOOKING_ENDPOINT, {
-          method: 'POST',
-          headers: {'Content-Type': 'application/json'},
-          body: JSON.stringify(details),
-        });
-        if (!response.ok) throw new Error('Submission failed');
-        status.textContent = 'Enquiry received.';
+        const emailjs = await loadEmailJs();
+        await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+          ...details,
+          full_name: details.fullName,
+          contact_number: details.contactNumber,
+          email: details.emailAddress,
+          email_address: details.emailAddress,
+          company: details.companyName,
+          company_name: details.companyName,
+          vacancy: details.designation,
+          work_mode: details.workMode,
+          subject: 'Schedule interview',
+        }, {publicKey: EMAILJS_PUBLIC_KEY});
+        status.textContent = 'Interview request sent successfully.';
         form.reset();
       } catch {
-        status.textContent = 'Your enquiry could not be submitted. Please try again.';
+        status.textContent = 'Your request could not be sent. Please try again or contact me by email.';
       } finally {
         button.disabled = false;
       }
@@ -137,7 +144,7 @@
       if (/\b(can you|can i|able to|capable|how well|experience|specific task|hire)\b/i.test(message)) return 'Yes, I can take on creative work across graphic design, video editing, motion graphics, and AI-assisted content. I have over 12 years of multimedia experience, foundational UI/UX knowledge, and practical experience with prompting and AI-assisted coding. Tell me about the project and I can suggest suitable deliverables.';
       if (/\b(interview|booking|book|enquiry|contact|hire)\b/i.test(message)) return 'Use the Schedule Interview form or the contact details in About Me.';
       if (/\b(projects?|portfolio|work|showreel)\b/i.test(message)) return 'Featured Projects contains links to the project folders and showreel.';
-      if (/\b(skills?|software|tools?|services?|ai|prompt|ui\/?ux|coding|design|editing|motion)\b/i.test(message)) return 'I’m a multimedia creative with 12+ years of experience in graphic design, video editing, motion graphics, branding, and visual storytelling. I’m certified in AI tools and use prompt engineering and generative AI to create and refine content. I also have foundational UI/UX knowledge, working knowledge of HTML, CSS, and JavaScript, and can use AI-assisted coding tools for basic coding tasks. My experience includes storyboarding, creative research, social and print design, video production, animation, and coordinating with creative and development teams. I can confidently contribute to a specific project within these areas; tell me the brief and I’ll explain what I can deliver.';
+      if (/\b(skills?|software|tools?|services?|ai|prompt|ui\/?ux|coding|design|editing|motion)\b/i.test(message)) return 'I’m a multimedia creative with 12+ years of experience in graphic design, video editing, motion graphics, branding, and visual storytelling. I’m certified in AI tools and use prompt engineering and generative AI to create and refine content. I also have foundational UI/UX knowledge, basic HTML, CSS, and JavaScript knowledge for minor edits, and can use AI-assisted coding tools for basic coding tasks. My experience includes storyboarding, creative research, social and print design, video production, animation, and coordinating with creative and development teams. I can confidently contribute to a specific project within these areas; tell me the brief and I’ll explain what I can deliver.';
       return 'I can point you to projects, skills, or interview enquiries. Ask about one of those.';
     }
     addMessage('assistant', connected ? 'Hi! Ask me about this portfolio.' : 'Hi! Portfolio guide mode can help you find projects, skills, and interview enquiries.');

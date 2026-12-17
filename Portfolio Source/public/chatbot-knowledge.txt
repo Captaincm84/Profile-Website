@@ -6,12 +6,12 @@ CORE SKILLS
 • Graphic design: visual communication, branding, typography, layout, social media creatives, marketing graphics, advertising banners, brochures, catalogues, visiting cards, and other print and digital materials.
 • Video editing and production: editing footage, arranging sequences, adding dialogue, sound effects, music, graphics, transitions, color grading, and visual effects.
 • Motion graphics and animation: animating illustrations and graphic elements, creating title animations, explainer videos, infographics, GIFs, reels, and other motion-based content.
-• UI/UX: foundational knowledge of UI/UX design, interface design, user-focused layout, and digital experience fundamentals. Chetan can contribute to interface concepts and visual design. Do not describe him as a senior UX researcher or claim advanced product-design expertise unless further information is provided.
+• UI/UX: foundational knowledge of UI/UX design, interface design, user-focused layout, design systems, personas, and UI mockups. Chetan can contribute to interface concepts and visual design. Do not describe him as a senior UX researcher or claim advanced product-design expertise unless further information is provided.
 • AI tools: certified in AI tools and comfortable using AI-assisted tools to support creative work and productivity.
 • Prompt engineering: understands how to write and refine prompts to guide AI tools toward useful creative outputs.
 • Generative content: can use AI to develop and produce creative content, visual concepts, and supporting assets, then apply creative judgment to refine the results.
 • AI-assisted coding: understands AI-assisted coding workflows and can use AI tools to help with code-related tasks. Do not claim that he is a senior software engineer or an expert programmer.
-• Web fundamentals: working knowledge of HTML, CSS, and JavaScript, with an understanding of how web design and digital experiences are structured.
+• Web fundamentals: basic knowledge of HTML, CSS, and JavaScript for minor edits, with an understanding of how web design and digital experiences are structured.
 • Creative research and storyboarding: can research visual directions, interpret briefs, develop ideas, prepare rough drafts, and discuss or create storyboards.
 • Project coordination: experienced in coordinating with creative, content, and development teams, tracking workflow, managing project requirements, and maintaining quality and deadlines.
 AI AND CREATIVE WORKFLOW
@@ -38,6 +38,7 @@ The portfolio lists experience across these categories:
 Do not invent specific software names or claim a particular proficiency rating unless it is present in the portfolio data or supplied separately.
 SELECTED PROFESSIONAL EXPERIENCE
 • Freelance creative work for clients from 2018 onward, including QC Digital Marketing, The Murphy Studio, Motionalab, Trustfort, Digiflame, FirstCry, and Multiversity.
+• Content Validation – Government Projects, On-call (third-party) (2024–January 2026): reviewed e-learning course videos for editing errors; suggested content and editing improvements; ensured overall video quality and consistency; and coordinated feedback for a smooth workflow. Course QC tools included After Effects, Premiere Pro, Toon Boom Harmony, Adobe Animate, Silhouette, Photoshop, and Illustrator.
 • Motion Graphics Artist at The Murphy Studio (February 2022–December 2022): created invitations for clients in different countries; collaborated on illustration styles, story research, storyboards, and animation; animated illustrations to suit client stories; prepared layered Photoshop files; followed brand guidelines; and managed work in a fast-paced environment.
 • Graphics & Animation Maker at Innvy Consultants & IT Solutions (July 2017–December 2017): interpreted design briefs, prepared drafts and concepts, coordinated with content and front-end teams, created illustrations, logos, and typography, and checked final work for visual quality and brand consistency.
 • Motion Graphics / Roto Artist at RK 360 Digital Media (2015–2018): created motion graphics, edited footage, added effects, worked with creative teams, and prepared graphic templates and deliverables.
