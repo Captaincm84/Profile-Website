@@ -115,7 +115,7 @@ function App() {
           <p className="intro">Turning ideas into stunning visuals through creativity, technology, and storytelling.</p>
           <div className="actions">
             <button className="button primary" onClick={() => window.print()}><Printer size={18}/> Print CV</button>
-            <a className="button outline" href="#projects">View My Work <Play size={15} fill="currentColor"/></a>
+            <a className="button outline" href="#projects">My Work <Play size={15} fill="currentColor"/></a>
           </div>
           <dl className="stats">
             {[['12+', 'Years of experience'], ['10+', 'Technical skills'], ['100%', 'Dedication']].map(([value,label]) => <div key={label}><dd>{value}</dd><dt>{label}</dt></div>)}
