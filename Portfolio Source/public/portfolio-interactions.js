@@ -66,14 +66,26 @@
         const emailjs = await loadEmailJs();
         await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
           ...details,
+          name: details.fullName,
+          title: details.designation || 'Portfolio enquiry',
+          message: [
+            `Name: ${details.fullName}`,
+            `Email address: ${details.emailAddress}`,
+            `Contact number: ${details.contactNumber || 'Not provided'}`,
+            `Company name: ${details.companyName}`,
+            `Vacancy: ${details.designation}`,
+            `Location: ${details.location || 'Not provided'}`,
+            `Work mode: ${details.workMode || 'Not provided'}`,
+          ].join('\n'),
           full_name: details.fullName,
-          contact_number: details.contactNumber,
+          contact_number: details.contactNumber || 'Not provided',
           email: details.emailAddress,
           email_address: details.emailAddress,
           company: details.companyName,
           company_name: details.companyName,
           vacancy: details.designation,
-          work_mode: details.workMode,
+          location: details.location || 'Not provided',
+          work_mode: details.workMode || 'Not provided',
           subject: 'Schedule interview',
         }, {publicKey: EMAILJS_PUBLIC_KEY});
         status.textContent = 'Interview request sent successfully.';
