@@ -96,3 +96,6 @@ html:has(.portfolio-booking[open]) { overflow: hidden; }
     to { opacity: 1; transform: translateY(0) scale(1); }
   }
 }
+
+.booking-phone { display: grid; gap: .35rem; min-width: 0; }
+
