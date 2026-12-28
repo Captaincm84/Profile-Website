@@ -68,7 +68,19 @@
         input.inputMode = 'tel';
         input.maxLength = 25;
         input.setAttribute('aria-label', 'Contact mobile number');
-        wrapper.append(country, input);
+        const picker = document.createElement('span');
+        picker.className = 'booking-country-picker';
+        const displayedCode = document.createElement('span');
+        displayedCode.className = 'booking-country-code';
+        displayedCode.setAttribute('aria-hidden', 'true');
+        const syncCode = () => {
+          displayedCode.textContent = countries.find(item => item.region === country.value)?.code || '+91';
+        };
+        syncCode();
+        country.addEventListener('change', syncCode);
+        form.addEventListener('reset', () => queueMicrotask(syncCode));
+        picker.append(displayedCode, country);
+        wrapper.append(picker, input);
         label.append(wrapper);
       } else label.append(input);
       grid.append(label);

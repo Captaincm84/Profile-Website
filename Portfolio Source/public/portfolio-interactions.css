@@ -97,5 +97,12 @@ html:has(.portfolio-booking[open]) { overflow: hidden; }
   }
 }
 
-.booking-phone { display: grid; gap: .35rem; min-width: 0; }
+.booking-phone { display: grid; grid-template-columns: 76px minmax(0, 1fr); align-items: stretch; gap: .35rem; min-width: 0; }
+.booking-country-picker { position: relative; display: flex; align-items: center; padding: 0 .46rem; color: #f0f2ff; border: 1px solid var(--interaction-line); border-radius: 8px; background: var(--interaction-input); white-space: nowrap; }
+.booking-country-picker::after { content: ''; position: absolute; right: .5rem; top: 50%; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-70%) rotate(45deg); pointer-events: none; }
+.booking-country-code { pointer-events: none; }
+.booking-country-picker select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.booking-country-picker:focus-within { outline: 2px solid #d8c5ff; outline-offset: 3px; }
+.booking-phone input { box-sizing: border-box; padding-inline: .5rem; }
+@media (min-width: 411px) and (max-width: 480px) { .booking-fields { grid-template-columns: 1fr; } }
 
