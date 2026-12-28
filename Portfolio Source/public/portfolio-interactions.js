@@ -110,13 +110,12 @@
       status.textContent = 'Sending interview request.';
       try {
         const isLegacyPages = location.hostname === 'captaincm84.github.io';
-        if (!isLegacyPages) {
-        const response = await fetch('/api/interview', {
+        const endpoint = isLegacyPages ? 'https://profile-website-gules-alpha.vercel.app/api/interview' : '/api/interview';
+        const response = await fetch(endpoint, {
           method: 'POST', headers: {'Content-Type': 'application/json'},
           body: JSON.stringify({...details, website: String(submitted.get('website') || '')}),
         });
         if (!response.ok) throw new Error('Request rejected');
-        }
         // Preserve the existing email notification; a failure here must not resubmit the Zapier request.
         try {
         const emailjs = await loadEmailJs();
@@ -144,7 +143,7 @@
           work_mode: details.workMode || 'Not provided',
           subject: 'Schedule interview',
         }, {publicKey: EMAILJS_PUBLIC_KEY});
-        } catch (error) { if (isLegacyPages) throw error; /* Zapier already accepted the booking. */ }
+        } catch (error) { /* Zapier already accepted the booking. */ }
         status.textContent = 'Interview request submitted successfully.';
         form.reset();
       } catch {
@@ -212,7 +211,7 @@
       if (/\b(can you|can i|able to|capable|how well|experience|specific task|hire)\b/i.test(message)) return 'Yes, I can take on creative work across graphic design, video editing, motion graphics, and AI-assisted content. I have over 12 years of multimedia experience, foundational UI/UX knowledge, and practical experience with prompting and AI-assisted coding. Tell me about the project and I can suggest suitable deliverables.';
       if (/\b(interview|booking|book|enquiry|contact|hire)\b/i.test(message)) return 'Use the Schedule Interview form or the contact details in About Me.';
       if (/\b(projects?|portfolio|work|showreel)\b/i.test(message)) return 'Featured Projects contains links to the project folders and showreel.';
-      if (/\b(skills?|software|tools?|services?|ai|prompt|ui\/?ux|coding|design|editing|motion)\b/i.test(message)) return "I'm a multimedia creative with 12+ years of experience in graphic design, video editing, motion graphics, branding, and visual storytelling. I'm certified in AI tools and use prompt engineering and generative AI to create and refine content. I also have foundational UI/UX knowledge, basic HTML, CSS, and JavaScript knowledge for minor edits, and can use AI-assisted coding tools for basic coding tasks. My experience includes storyboarding, creative research, social and print design, video production, animation, and coordinating with creative and development teams. I can confidently contribute to a specific project within these areas; tell me the brief and I'll explain what I can deliver.";
+      if (/\b(skills?|software|tools?|services?|ai|prompt|ui\/?ux|coding|design|editing|motion)\b/i.test(message)) return 'I'm a multimedia creative with 12+ years of experience in graphic design, video editing, motion graphics, branding, and visual storytelling. I'm certified in AI tools and use prompt engineering and generative AI to create and refine content. I also have foundational UI/UX knowledge, basic HTML, CSS, and JavaScript knowledge for minor edits, and can use AI-assisted coding tools for basic coding tasks. My experience includes storyboarding, creative research, social and print design, video production, animation, and coordinating with creative and development teams. I can confidently contribute to a specific project within these areas; tell me the brief and I'll explain what I can deliver.';
       return 'I can point you to projects, skills, or interview enquiries. Ask about one of those.';
     }
     addMessage('assistant', connected ? 'Hi! Ask me about this portfolio.' : 'Hi! Portfolio guide mode can help you find projects, skills, and interview enquiries.');
