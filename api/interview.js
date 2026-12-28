@@ -43,11 +43,10 @@ module.exports = async function handler(req, res) {
   if (limit.count >= 3) return res.status(429).json({error: 'Please wait before resubmitting'});
   limit.count++; limits.set(ip, limit);
   const submissionId = randomUUID();
-  // Zapier's published field mapping uses the nested querystring keys. Keep the
-  // personal data in the JSON body, never in a URL. Escape spreadsheet formulas
+  // Keep personal data in the JSON body, never in a URL. Escape spreadsheet formulas
   // and preserve the + prefix in phone numbers when Sheets parses the values.
   const sheetSafe = Object.fromEntries(Object.entries(details).map(([key, value]) => [key, /^[=+\-@]/.test(value) ? "'" + value : value]));
-  const payload = {querystring: {...sheetSafe, submissionId, submittedAt: new Date().toISOString()}};
+  const payload = {...sheetSafe, submissionId, submittedAt: new Date().toISOString()};
   try {
     const response = await fetch(url, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload), redirect: 'error', signal: AbortSignal.timeout(10000)});
     if (!response.ok) throw new Error('Webhook rejected');
